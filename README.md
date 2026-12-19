@@ -29,6 +29,10 @@
 </p>
 
 ## Changelog
+### 1.18.0
+- Added option to show one "Applies to:" URL per line in manager
+- Vertically aligned and horizontally divided text and image/icon of corresponding links
+- Specified regex for the extension urls this style applies to
 ### 1.17.0
 - Styling for the filter stats in Style manager, which are shown in the top-left corner when any filter are applied to the styles
 - Also styled the **"Styles applied too late?"**-hint in the Style manager options pop-up
