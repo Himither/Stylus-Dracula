@@ -4,20 +4,20 @@
 @namespace		https://github.com/Himither
 @homepageURL		https://github.com/Himither/Stylus-Dracula
 @supportURL		https://github.com/Himither/Stylus-Dracula/issues
-@version		1.17.1
+@version		1.18.0
 @description		Improved dracula theme covering the whole extension instead of just the editor
 @author			Himither
 @license		MIT
 @preprocessor		stylus
 
-@var checkbox		firacode-font			"Use Fira Code in editor"		0
-@var range		firacode-weight			"Adjust font weight"			[500, 100, 900, 100, ""]
-@var checkbox		scrollbars			"Hide all scrollbars"			0
+@var checkbox		firacode-font			'Use Fira Code in editor'				0
+@var range		firacode-weight			'Adjust font weight'					[500, 100, 900, 100, ""]
+@var checkbox		scrollbars			'Hide all scrollbars'					0
+@var checkbox		isOneLinePerTarget		'Use one line per "Applies to" URL in manager' 	0
 
 ==/UserStyle== */
-@-moz-document regexp("chrome-extension://.*"),
-regexp("moz-extension://.*"),
-regexp("^\\w+-extension://.+") {
+@-moz-document regexp("^chrome-extension://clngdbkpkpeebahjckkjfobafhncgmne/.*$"),
+regexp("^moz-extension://06daf882-8dc9-4d1a-b772-4238ea5f1bd5/.*$") {
 	:root {
 		/* https://draculatheme.com/contribute#color-palette */
 		--background: #282A36;
@@ -127,11 +127,11 @@ regexp("^\\w+-extension://.+") {
 		cursor: pointer;
 	}
 
-	#stylus .split-btn>button:has(+ button) {
+	#stylus .split-btn > button:has(+ button) {
 		border-radius: var(--radius) 0 0 var(--radius);
 	}
 
-	#stylus .split-btn>button+button {
+	#stylus .split-btn > button + button {
 		border-radius: 0 var(--radius) var(--radius) 0;
 		margin-left: 0 !important;
 		/* Must be !important */
@@ -167,7 +167,7 @@ regexp("^\\w+-extension://.+") {
 		max-width: unset !important;
 	}
 
-	#stylus-popup #message-box.config-dialog>div {
+	#stylus-popup #message-box.config-dialog > div {
 		opacity: 1;
 		box-shadow: none;
 		width: 100%;
@@ -176,7 +176,7 @@ regexp("^\\w+-extension://.+") {
 		max-height: 100%;
 	}
 
-	#stylus-popup #message-box.config-dialog>div> :is(#message-box-title, #message-box-buttons) {
+	#stylus-popup #message-box.config-dialog > div > :is(#message-box-title, #message-box-buttons) {
 		border-radius: 0;
 	}
 
@@ -225,7 +225,7 @@ regexp("^\\w+-extension://.+") {
 		background-color: transparent;
 	}
 
-	#stylus-popup #menu.delete>div {
+	#stylus-popup #menu.delete > div {
 		border-color: var(--red);
 	}
 
@@ -240,12 +240,12 @@ regexp("^\\w+-extension://.+") {
 		row-gap: var(--spacing);
 	}
 
-	#stylus-edit details#options section.aligned>div {
+	#stylus-edit details#options section.aligned > div {
 		display: flex;
 		justify-content: space-between;
 	}
 
-	#stylus-edit details#options section.aligned>div>div {
+	#stylus-edit details#options section.aligned > div > div {
 		margin-left: auto;
 		order: 1;
 	}
@@ -255,14 +255,14 @@ regexp("^\\w+-extension://.+") {
 		flex-direction: column;
 	}
 
-	#stylus-edit section#usw-data>div {
+	#stylus-edit section#usw-data > div {
 		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
 		align-items: center;
 	}
 
-	#stylus-edit section#usw-data>div>input {
+	#stylus-edit section#usw-data > div > input {
 		width: 50%;
 	}
 
@@ -270,7 +270,7 @@ regexp("^\\w+-extension://.+") {
 		box-shadow: none;
 	}
 
-	#stylus-edit div.section>div.CodeMirror {
+	#stylus-edit div.section > div.CodeMirror {
 		margin: var(--spacing2x) 0;
 		border-radius: var(--radius);
 	}
@@ -302,12 +302,12 @@ regexp("^\\w+-extension://.+") {
 		padding: 0 var(--spacing);
 	}
 
-	#stylus-manage #filters>#stats {
+	#stylus-manage #filters > #stats {
 		border-radius: var(--radius);
 		background-color: var(--orange);
 		color: var(--bg);
 
-		&>a>i {
+		& > a > i {
 			color: var(--red);
 			border-radius: var(--radius);
 
@@ -343,7 +343,7 @@ regexp("^\\w+-extension://.+") {
 	}
 
 	#stylus-manage .filter-selection .select-wrapper {
-		left: 28px;
+		left: 4px;
 	}
 
 	#stylus-manage #search-wrapper input {
@@ -376,13 +376,41 @@ regexp("^\\w+-extension://.+") {
 		color: var(--bg);
 	}
 
+	#stylus .applies-to {
+		display: flex;
+		flex-wrap: wrap;
+		margin-top: unset;
+	}
+
+	#stylus a:has(img),
+	#stylus span.target {
+		display: inline-flex;
+		column-gap: 4px;
+	}
+
+
+	if isOneLinePerTarget {
+		#stylus span.target {
+			display: flex;
+
+			&:has(+ .sep)::after {
+				content: ",";
+			}
+		}
+
+		#stylus span.sep {
+			display: none;
+		}
+	}
+
+
 	/* ------------------------------------------------------ Install Page */
 	#stylus h2.install-show {
 		color: var(--pink);
 	}
 
 	/* ------------------------------------------------------ Dialog, Modal */
-	#stylus #message-box>div,
+	#stylus #message-box > div,
 	#stylus div#help-popup,
 	#stylus body#stylus-options {
 		opacity: 0.95;
@@ -390,13 +418,13 @@ regexp("^\\w+-extension://.+") {
 	}
 
 	#stylus #message-box-title,
-	#stylus #help-popup>div.title,
+	#stylus #help-popup > div.title,
 	#stylus body#stylus-options header {
 		background-color: var(--currentLine);
 		border-radius: var(--radius2x) var(--radius2x) 0 0;
 	}
 
-	#stylus div#message-box.danger>div>div#message-box-title {
+	#stylus div#message-box.danger > div > div#message-box-title {
 		background-color: var(--red);
 	}
 
@@ -433,7 +461,7 @@ regexp("^\\w+-extension://.+") {
 		border-radius: var(--radius) 0 0 var(--radius);
 	}
 
-	#stylus body#stylus-options div.actions button.connect+button {
+	#stylus body#stylus-options div.actions button.connect + button {
 		border-radius: 0 var(--radius) var(--radius) 0;
 	}
 
@@ -457,7 +485,7 @@ regexp("^\\w+-extension://.+") {
 		border-color: transparent;
 	}
 
-	#stylus div#search-replace-dialog>div {
+	#stylus div#search-replace-dialog > div {
 		padding-left: 0.75em;
 	}
 
@@ -478,7 +506,7 @@ regexp("^\\w+-extension://.+") {
 		border-radius: var(--radius);
 	}
 
-	#stylus #search-replace-dialog>div {
+	#stylus #search-replace-dialog > div {
 		background-color: var(--bg);
 	}
 
@@ -593,18 +621,18 @@ regexp("^\\w+-extension://.+") {
 		border-color: transparent;
 	}
 
-	#stylus button#save-button:not([disabled])+button.split-btn-pedal {
+	#stylus button#save-button:not([disabled]) + button.split-btn-pedal {
 		background-color: var(--purple);
 		border-color: transparent;
 	}
 
-	#stylus button#save-button:not([disabled])+button.split-btn-pedal:hover {
+	#stylus button#save-button:not([disabled]) + button.split-btn-pedal:hover {
 		color: var(--fg);
 	}
 
 	/* Reset, Cancel & Delete Buttons */
 	#stylus button:is(.delete, #reset, .reset, [data-cmd="default"], [data-cmd="delete"]):not([disabled]),
-	#stylus-manage #message-box:not(:is(.help-text, .note, .injection-order, .config-dialog)) button~button:last-child {
+	#stylus-manage #message-box:not(:is(.help-text, .note, .injection-order, .config-dialog)) button ~ button:last-child {
 		color: var(--red) !important;
 	}
 
@@ -613,7 +641,7 @@ regexp("^\\w+-extension://.+") {
 	}
 
 	#stylus button:is(.delete, #reset, .reset, [data-cmd="default"], [data-cmd="delete"]):not([disabled]):hover,
-	#stylus-manage #message-box:not(:is(.help-text, .note, .injection-order, .config-dialog)) button~button:last-child:hover {
+	#stylus-manage #message-box:not(:is(.help-text, .note, .injection-order, .config-dialog)) button ~ button:last-child:hover {
 		border-color: var(--red) !important;
 	}
 
